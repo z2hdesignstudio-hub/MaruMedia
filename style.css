@@ -1,0 +1,102 @@
+/* --- CUSTOM CSS & UTILITIES --- */
+
+body {
+    background-color: #050505;
+    color: #F2F2F2;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #050505;
+}
+::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #CCFF00;
+}
+
+/* Text Selection */
+::selection {
+    background: #CCFF00;
+    color: #000;
+}
+
+/* Glitch Effect Utility */
+.glitch-text {
+    position: relative;
+}
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #050505;
+}
+.glitch-text::before {
+    left: 2px;
+    text-shadow: -1px 0 #CCFF00;
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+.glitch-text::after {
+    left: -2px;
+    text-shadow: -1px 0 #00ffff;
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+@keyframes glitch-anim {
+    0% { clip: rect(10px, 9999px, 31px, 0); }
+    20% { clip: rect(65px, 9999px, 89px, 0); }
+    40% { clip: rect(19px, 9999px, 25px, 0); }
+    60% { clip: rect(82px, 9999px, 56px, 0); }
+    80% { clip: rect(4px, 9999px, 69px, 0); }
+    100% { clip: rect(96px, 9999px, 30px, 0); }
+}
+@keyframes glitch-anim-2 {
+    0% { clip: rect(69px, 9999px, 20px, 0); }
+    20% { clip: rect(3px, 9999px, 85px, 0); }
+    40% { clip: rect(54px, 9999px, 16px, 0); }
+    60% { clip: rect(21px, 9999px, 5px, 0); }
+    80% { clip: rect(78px, 9999px, 42px, 0); }
+    100% { clip: rect(11px, 9999px, 73px, 0); }
+}
+
+/* Reveal Animation Classes */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Gradient Borders */
+.gradient-border {
+    position: relative;
+    background: #0F0F0F;
+    border-radius: 0.5rem;
+    z-index: 1;
+}
+.gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    background: linear-gradient(45deg, #333, #000, #333);
+    border-radius: 0.6rem;
+    transition: opacity 0.3s ease;
+}
+.gradient-border:hover::before {
+    background: linear-gradient(45deg, #CCFF00, #000, #CCFF00);
+}

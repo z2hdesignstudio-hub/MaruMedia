@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth bg-[#050505]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MaRu Media | Engineer Attention</title>
+    
+    <!-- FAVICON -->
+    <link rel="icon" href="Final Logo.png" type="image/png">
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700&family=Unbounded:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- TAILWIND CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- ICON LIBRARY -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- TAILWIND CONFIG -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'maru-black': '#050505',
+                        'maru-dark': '#0F0F0F',
+                        'maru-accent': '#CCFF00', /* Neon Lime - High Energy */
+                        'maru-secondary': '#888888',
+                        'maru-white': '#F2F2F2'
+                    },
+                    spacing: {
+                        '128': '32rem', /* Custom spacing for large gaps */
+                    },
+                    fontFamily: {
+                        'display': ['"Unbounded"', 'sans-serif'],
+                        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 12s linear infinite',
+                        'marquee': 'marquee 28.5s linear infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!--  
+    <link rel="stylesheet" href="style.css">
+    -->
+
+    <!-- Fallback Styles in case external CSS fails -->
+    <style>
+        body { background-color: #050505; color: #F2F2F2; }
+    </style>
+</head>
+<!-- Added bg-[#050505] and text-[#F2F2F2] classes directly here for robustness -->
+<body class="font-body antialiased bg-[#050505] text-[#F2F2F2]">
+
+    <!-- NAVIGATION -->
+    <nav class="fixed top-0 w-full z-50 mix-blend-difference px-6 py-6 flex justify-between items-center backdrop-blur-sm">
+        <!-- Logo Wrapper -->
+        <a href="#" class="block relative group">
+            <img 
+                src="Final Logo.png" 
+                alt="MaRu Media" 
+                class="h-10 w-auto object-contain"
+                onerror="this.classList.add('hidden'); document.getElementById('nav-text-logo').classList.remove('hidden');"
+            >
+            <div id="nav-text-logo" class="hidden text-2xl font-display font-bold tracking-tighter text-white">
+                MaRu<span class="text-maru-accent">.</span>
+            </div>
+        </a>
+        <a href="#contact" class="block border border-white/20 px-4 py-2 md:px-6 rounded-full text-xs md:text-sm font-medium hover:bg-maru-accent hover:text-black hover:border-maru-accent transition-all duration-300">
+            Let's Talk
+        </a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative min-h-screen flex flex-col justify-center items-center text-center px-4 overflow-hidden pt-20">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[40vw] h-[40vw] bg-maru-accent/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="z-10 max-w-5xl">
+            <p class="reveal text-maru-secondary tracking-widest text-xs md:text-sm uppercase mb-6 font-bold">
+                Media That Belongs To The Future
+            </p>
+            
+            <h1 class="font-display font-black text-5xl md:text-7xl lg:text-8xl leading-tight mb-12">
+                WE DON'T <span class="text-stroke text-transparent" style="-webkit-text-stroke: 1px rgba(255,255,255,0.8);">JUST</span><br>
+                MAKE CONTENT.
+            </h1>
+            
+            <div class="reveal delay-200">
+                <h2 class="font-display font-black text-4xl md:text-6xl lg:text-7xl leading-tight text-white mb-12">
+                    WE <span class="text-maru-accent glitch-text" data-text="ENGINEER">ENGINEER</span><br>
+                    ATTENTION.
+                </h2>
+            </div>
+
+            <div class="reveal delay-400 flex flex-col md:flex-row gap-4 justify-center items-center">
+                <a href="#method" class="bg-maru-accent text-black font-bold px-8 py-4 rounded-full hover:scale-105 transition-transform duration-300 flex items-center gap-2">
+                    The MaRu Method <i class="ph ph-arrow-down"></i>
+                </a>
+                <a href="#contact" class="px-8 py-4 rounded-full border border-white/20 hover:bg-white hover:text-black transition-colors duration-300">
+                    Get in Touch
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 animate-bounce">
+            <i class="ph ph-caret-double-down text-2xl text-maru-secondary"></i>
+        </div>
+    </header>
+
+    <!-- THE PROBLEM SECTION -->
+    <section class="py-24 px-6 bg-maru-dark relative">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <h3 class="font-display text-4xl md:text-6xl font-bold leading-none mb-6">
+                    STATIC IS <span class="text-red-500 line-through decoration-4">DEAD</span>.<br>
+                    BORING IS <span class="text-maru-secondary">IGNORED</span>.
+                </h3>
+                <p class="text-xl text-maru-secondary leading-relaxed mb-8">
+                    Your product is complex. Explaining it with static visuals is like trying to describe a movie with a hand sketch. You aren't losing customers to competitors. You're losing them to the <span class="text-white font-bold">scroll</span>.
+                </p>
+            </div>
+            
+            <div class="reveal delay-200 bg-maru-black p-10 rounded-2xl border border-white/5 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-100 transition-opacity">
+                    <i class="ph ph-clock text-4xl text-maru-accent"></i>
+                </div>
+                <div class="text-8xl font-display font-black text-maru-accent mb-2">
+                    2.7<span class="text-4xl">s</span>
+                </div>
+                <p class="text-2xl font-bold text-white">Average Attention Span</p>
+                <p class="text-maru-secondary mt-2">You have less than 3 seconds to hook your audience before they swipe away.</p>
+                
+                <div class="w-full bg-gray-800 h-1 mt-8 rounded-full overflow-hidden">
+                    <div class="bg-maru-accent h-full w-[10%] animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE MARU METHOD SECTION -->
+    <section id="method" class="py-32 px-6 relative bg-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 reveal">
+                <span class="text-maru-accent font-bold tracking-widest uppercase text-sm">Our Secret Sauce</span>
+                <h2 class="font-display text-4xl md:text-6xl font-bold mt-4">THE MaRu METHOD</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Method Card 1 -->
+                <div class="gradient-border p-8 reveal group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-maru-accent/10 rounded-full flex items-center justify-center mb-6 text-maru-accent group-hover:bg-maru-accent group-hover:text-black transition-colors">
+                        <span class="font-display font-bold text-xl">1</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Pattern Interrupt</h3>
+                    <p class="text-white text-sm">Breaking the scroll habit with visuals that demand immediate cognitive attention.</p>
+                </div>
+
+                <!-- Method Card 2 -->
+                <div class="gradient-border p-8 reveal delay-100 group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-maru-accent/10 rounded-full flex items-center justify-center mb-6 text-maru-accent group-hover:bg-maru-accent group-hover:text-black transition-colors">
+                        <span class="font-display font-bold text-xl">2</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Personal Narrative</h3>
+                    <p class="text-white text-sm">Humanizing your brand story to build trust and connection instantly.</p>
+                </div>
+
+                <!-- Method Card 3 -->
+                <div class="gradient-border p-8 reveal delay-200 group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-maru-accent/10 rounded-full flex items-center justify-center mb-6 text-maru-accent group-hover:bg-maru-accent group-hover:text-black transition-colors">
+                        <span class="font-display font-bold text-xl">3</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Engaging Graphics</h3>
+                    <p class="text-white text-sm">High-fidelity visuals that communicate quality and professionalism.</p>
+                </div>
+
+                <!-- Method Card 4 -->
+                <div class="gradient-border p-8 reveal delay-300 group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-maru-accent/10 rounded-full flex items-center justify-center mb-6 text-maru-accent group-hover:bg-maru-accent group-hover:text-black transition-colors">
+                        <span class="font-display font-bold text-xl">4</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Glancable Info</h3>
+                    <p class="text-white text-sm">Information architecture designed for speed reading and quick comprehension.</p>
+                </div>
+
+                <!-- Method Card 5 -->
+                <div class="gradient-border p-8 reveal delay-400 group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-maru-accent/10 rounded-full flex items-center justify-center mb-6 text-maru-accent group-hover:bg-maru-accent group-hover:text-black transition-colors">
+                        <span class="font-display font-bold text-xl">5</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Kinetic Scene Flow</h3>
+                    <p class="text-white text-sm">Seamless transitions that keep the viewer's eye moving through the narrative.</p>
+                </div>
+
+                <!-- Method Card 6 -->
+                <div class="gradient-border p-8 reveal delay-500 group hover:-translate-y-2 transition-transform duration-300">
+                    <div class="w-12 h-12 bg-maru-accent/10 rounded-full flex items-center justify-center mb-6 text-maru-accent group-hover:bg-maru-accent group-hover:text-black transition-colors">
+                        <span class="font-display font-bold text-xl">6</span>
+                    </div>
+                    <h3 class="font-display text-xl font-bold mb-3">Immersive Audio</h3>
+                    <p class="text-white text-sm">Sound design that complements visuals to create a full sensory experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES MARQUEE -->
+    <section class="py-20 bg-maru-accent text-black overflow-hidden transform -skew-y-2">
+        <div class="flex overflow-hidden">
+            <div class="animate-marquee whitespace-nowrap flex-shrink-0 flex gap-16 font-display font-black text-6xl md:text-8xl items-center px-8">
+                <span>TUTORIALS</span><span class="text-2xl">●</span>
+                <span>VFX</span><span class="text-2xl">●</span>
+                <span>WALKTHROUGHS</span><span class="text-2xl">●</span>
+                <span>KINETIC MOTION</span><span class="text-2xl">●</span>
+                <span>SHORT FORM</span><span class="text-2xl">●</span>
+                <span>TESTIMONIALS</span><span class="text-2xl">●</span>
+                <span>TRENDING</span><span class="text-2xl">●</span>
+            </div>
+             <div class="animate-marquee whitespace-nowrap flex-shrink-0 flex gap-16 font-display font-black text-6xl md:text-8xl items-center px-8" aria-hidden="true">
+                <span>TUTORIALS</span><span class="text-2xl">●</span>
+                <span>VFX</span><span class="text-2xl">●</span>
+                <span>WALKTHROUGHS</span><span class="text-2xl">●</span>
+                <span>KINETIC MOTION</span><span class="text-2xl">●</span>
+                <span>SHORT FORM</span><span class="text-2xl">●</span>
+                <span>TESTIMONIALS</span><span class="text-2xl">●</span>
+                <span>TRENDING</span><span class="text-2xl">●</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ASSETS / WORK SECTION -->
+    <section class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+            <div>
+                <h2 class="font-display text-4xl md:text-6xl font-bold mb-4">THEY ARE NOT JUST POSTS.<br>THEY ARE YOUR <span class="text-maru-accent">ASSETS</span>.</h2>
+                <p class="text-maru-secondary">A glimpse into some of the MaRu content we have created to transform brands from ordinary to extra ordinary.</p>
+            </div>
+            <a href="#" class="hidden md:flex items-center gap-2 border-b border-maru-accent pb-1 hover:text-maru-accent transition-colors mt-6 md:mt-0">
+                View All Projects <i class="ph ph-arrow-right"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Asset 1 -->
+            <div class="group relative aspect-[9/16] bg-maru-dark rounded-xl overflow-hidden border border-white/10 reveal cursor-pointer">
+                <div class="absolute inset-0 flex flex-col justify-center items-center p-6 text-center group-hover:scale-105 transition-transform duration-500">
+                    <div class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4">
+                        <i class="ph ph-house text-2xl text-maru-secondary"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2">Real Estate</h3>
+                    <p class="text-xs text-maru-secondary">"Building Dreams Brick by Brick"</p>
+                    <div class="mt-4 px-3 py-1 bg-maru-accent text-black text-xs font-bold rounded uppercase">Walkthrough</div>
+                </div>
+                <div class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="text-maru-accent font-display font-bold text-xl">Watch Case Study</span>
+                </div>
+            </div>
+            
+            <!-- Asset 2 -->
+            <div class="group relative aspect-[9/16] bg-maru-dark rounded-xl overflow-hidden border border-white/10 reveal delay-100 cursor-pointer">
+                <div class="absolute inset-0 flex flex-col justify-center items-center p-6 text-center group-hover:scale-105 transition-transform duration-500">
+                    <div class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4">
+                        <i class="ph ph-gear text-2xl text-maru-secondary"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2">Auto Parts</h3>
+                    <p class="text-xs text-maru-secondary">"Hatho Lanka - Auto Parts"</p>
+                    <div class="mt-4 px-3 py-1 bg-maru-accent text-black text-xs font-bold rounded uppercase">Commercial</div>
+                </div>
+                <div class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="text-maru-accent font-display font-bold text-xl">Watch Case Study</span>
+                </div>
+            </div>
+
+            <!-- Asset 3 -->
+            <div class="group relative aspect-[9/16] bg-maru-dark rounded-xl overflow-hidden border border-white/10 reveal delay-200 cursor-pointer">
+                <div class="absolute inset-0 flex flex-col justify-center items-center p-6 text-center group-hover:scale-105 transition-transform duration-500">
+                    <div class="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4">
+                        <i class="ph ph-trophy text-2xl text-maru-secondary"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-xl mb-2">Sports & Rec</h3>
+                    <p class="text-xs text-maru-secondary">"PickleBee by 71"</p>
+                    <div class="mt-4 px-3 py-1 bg-maru-accent text-black text-xs font-bold rounded uppercase">High Energy</div>
+                </div>
+                <div class="absolute inset-0 bg-black/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                    <span class="text-maru-accent font-display font-bold text-xl">Watch Case Study</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-12 text-center md:hidden">
+            <a href="#" class="inline-flex items-center gap-2 border-b border-maru-accent pb-1 hover:text-maru-accent transition-colors">
+                View All Projects <i class="ph ph-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION / CONTACT -->
+    <section id="contact" class="py-32 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px); background-size: 40px 40px;"></div>
+        
+        <div class="max-w-4xl mx-auto relative z-10 text-center">
+            <div class="reveal">
+                <h2 class="font-display font-black text-5xl md:text-8xl mb-8 leading-none">
+                    READY TO DO<br>
+                    <span class="text-maru-accent">MaRu</span> THINGS?
+                </h2>
+                <p class="text-xl text-maru-secondary mb-12 max-w-2xl mx-auto">
+                    Let's connect for a quick chat to discuss about transforming your MaRu brand.
+                </p>
+                
+                <div class="flex flex-col items-center gap-6">
+                    <a href="tel:+94706760506" class="group bg-white text-black font-bold text-xl md:text-2xl px-10 py-5 rounded-full hover:bg-maru-accent transition-colors duration-300 flex items-center gap-3">
+                        <i class="ph ph-phone-call"></i>
+                        +9470 676 0506
+                    </a>
+                    <span class="text-sm text-maru-secondary">Available on WhatsApp</span>
+                    
+                    <div class="flex gap-6 mt-8">
+                        <a href="#" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-all hover:-translate-y-1">
+                            <i class="ph ph-instagram-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-all hover:-translate-y-1">
+                            <i class="ph ph-facebook-logo text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-all hover:-translate-y-1">
+                            <i class="ph ph-linkedin-logo text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 py-12 px-6 bg-maru-black text-sm text-maru-secondary">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center group">
+                 <img 
+                    src="Final Logo.png" 
+                    alt="MaRu Media" 
+                    class="h-8 w-auto object-contain"
+                    onerror="this.classList.add('hidden'); document.getElementById('footer-text-logo').classList.remove('hidden');"
+                 >
+                 <div id="footer-text-logo" class="hidden text-xl font-display font-bold tracking-tighter text-white">
+                    MaRu<span class="text-maru-accent">.</span>
+                </div>
+            </div>
+            <div>&copy; 2026 MaRu Media. All rights reserved.</div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 
+    <script src="script.js"></script>
+    -->
+</body>
+</html>
